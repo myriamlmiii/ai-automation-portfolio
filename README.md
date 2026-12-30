@@ -2,6 +2,13 @@
 
 Three standalone workflow examples use synthetic requests. Each stops at a draft for a human reviewer. All messages and expected responses were written for this repository.
 
+## Workflow
+
+![Freelance automation workflow](workflow.svg)
+
+The standalone adapter retries transient failures twice. It never automatically emails the resulting draft.
+
+
 | Platform | Example | JSON |
 | --- | --- | --- |
 | n8n | Route a duplicate receipt to billing | [Manual trigger and HTTP request](workflows/n8n.json) |
