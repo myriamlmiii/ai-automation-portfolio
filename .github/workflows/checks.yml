@@ -1,0 +1,25 @@
+name: Offline checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -v
+      - name: Capture synthetic review screens
+        run: |
+          python3 preview.py
+          for platform in n8n make zapier; do
+            google-chrome --headless --disable-gpu --no-sandbox --window-size=1120,492 --screenshot="$platform.png" "file://$PWD/preview/$platform.html"
+            test -s "$platform.png"
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: review-screens
+          path: "*.png"
+          retention-days: 7

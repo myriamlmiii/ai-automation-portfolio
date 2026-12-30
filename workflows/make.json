@@ -1,0 +1,40 @@
+{
+  "name": "Prepare a service brief • synthetic",
+  "flow": [
+    {
+      "id": 1,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true
+      },
+      "mapper": {
+        "url": "https://api.openai.com/v1/chat/completions",
+        "method": "post",
+        "headers": [],
+        "bodyType": "raw",
+        "contentType": "application/json",
+        "data": "{\n  \"model\": \"gpt-4o-mini\",\n  \"messages\": [\n    {\n      \"role\": \"system\",\n      \"content\": \"Extract the task and the missing information. Never infer a date.\"\n    },\n    {\n      \"role\": \"user\",\n      \"content\": \"We need a monthly report of support requests by language and team.\"\n    }\n  ],\n  \"max_tokens\": 100\n}",
+        "parseResponse": true,
+        "timeout": "15"
+      },
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true
+    },
+    "designer": {
+      "orphans": []
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "name": "Draft a follow-up • synthetic",
+  "format": "Workflow specification for manual setup",
+  "steps": [
+    {
+      "app": "Webhooks by Zapier",
+      "event": "Catch Hook",
+      "sample": "Can you send me the project outline we discussed?"
+    },
+    {
+      "app": "Webhooks by Zapier",
+      "event": "Custom Request",
+      "method": "POST",
+      "url": "https://api.openai.com/v1/chat/completions",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "data": {
+        "model": "gpt-4o-mini",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Draft a brief follow-up for review. Do not promise a delivery date."
+          },
+          {
+            "role": "user",
+            "content": "Can you send me the project outline we discussed?"
+          }
+        ],
+        "max_tokens": 100
+      }
+    },
+    {
+      "app": "Human in the Loop",
+      "event": "Request Approval",
+      "input": "choices[0].message.content"
+    }
+  ]
+}

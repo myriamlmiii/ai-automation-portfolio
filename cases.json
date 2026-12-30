@@ -1,0 +1,56 @@
+{
+  "n8n": {
+    "title": "Route a support request",
+    "request": {
+      "model": "gpt-4o-mini",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Choose delivery, billing or general. Return one category and a short reason."
+        },
+        {
+          "role": "user",
+          "content": "I received two receipts for the same subscription. Can someone check?"
+        }
+      ],
+      "max_tokens": 100
+    },
+    "example_output": "Billing. A reviewer should check whether the two receipts refer to one payment."
+  },
+  "make": {
+    "title": "Summarize a service request",
+    "request": {
+      "model": "gpt-4o-mini",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Extract the task and the missing information. Never infer a date."
+        },
+        {
+          "role": "user",
+          "content": "We need a monthly report of support requests by language and team."
+        }
+      ],
+      "max_tokens": 100
+    },
+    "example_output": "Monthly breakdown by language and team. Confirm the first reporting month."
+  },
+  "zapier": {
+    "title": "Draft a follow-up",
+    "request": {
+      "model": "gpt-4o-mini",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Draft a brief follow-up for review. Do not promise a delivery date."
+        },
+        {
+          "role": "user",
+          "content": "Can you send me the project outline we discussed?"
+        }
+      ],
+      "max_tokens": 100
+    },
+    "example_output": "Thanks for following up. Which version would you like, the short brief or the detailed outline?"
+  }
+}
