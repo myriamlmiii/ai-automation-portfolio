@@ -56,7 +56,12 @@ def execute(name, live=False):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("platform", choices=["n8n","make","zapier"])
+    parser.add_argument("platform", choices=["n8n","make","zapier","all"])
     parser.add_argument("--live", action="store_true")
     args = parser.parse_args()
-    print(json.dumps(execute(args.platform,args.live),indent=2))
+    if args.platform == "all":
+        if args.live:
+            parser.error("batch preview is offline only")
+        print(json.dumps([execute(name) for name in ("n8n","make","zapier")],indent=2))
+    else:
+        print(json.dumps(execute(args.platform,args.live),indent=2))
